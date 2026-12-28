@@ -1,0 +1,290 @@
+<?xml version="1.0"?>
+<measure>
+  <schema_version>3.1</schema_version>
+  <name>qaqc</name>
+  <uid>24bc3235-1b73-42b8-b14f-cd1831c1296e</uid>
+  <version_id>26a36565-80f6-463c-9a3a-fceef1a5ffb5</version_id>
+  <version_modified>2026-12-28T19:10:12Z</version_modified>
+  <xml_checksum>58F01CAA</xml_checksum>
+  <class_name>QAQC</class_name>
+  <display_name>QAQC</display_name>
+  <description>Runs the OpenStudio Standards QAQC checks selected for the model and creates a structured QAQC report.</description>
+  <modeler_description>Select model readiness, simulation review, 90.1 reference alignment, utility-bill calibration, and benchmark comparison checklists. Standard-dependent checks use the selected target standard. Checks that need simulation results are skipped when matching SQL results are unavailable. Benchmark comparisons use a separately supplied benchmark SQL file and never run a benchmark simulation. To collect QAQC-specific simulation outputs, use QAQCRunner#prepare_simulation_outputs before running the simulation.</modeler_description>
+  <arguments>
+    <argument>
+      <name>target_standard</name>
+      <display_name>Target Standard / Template</display_name>
+      <description>Standard/template used by standard-dependent checks. Select No target standard to skip checks requiring a target standard.</description>
+      <type>Choice</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>90.1-2019</default_value>
+      <choices>
+        <choice>
+          <value>None</value>
+          <display_name>No target standard</display_name>
+        </choice>
+        <choice>
+          <value>90.1-2004</value>
+          <display_name>90.1-2004</display_name>
+        </choice>
+        <choice>
+          <value>90.1-2007</value>
+          <display_name>90.1-2007</display_name>
+        </choice>
+        <choice>
+          <value>90.1-2010</value>
+          <display_name>90.1-2010</display_name>
+        </choice>
+        <choice>
+          <value>90.1-2013</value>
+          <display_name>90.1-2013</display_name>
+        </choice>
+        <choice>
+          <value>90.1-2016</value>
+          <display_name>90.1-2016</display_name>
+        </choice>
+        <choice>
+          <value>90.1-2019</value>
+          <display_name>90.1-2019</display_name>
+        </choice>
+        <choice>
+          <value>ComStock 90.1-2004</value>
+          <display_name>ComStock 90.1-2004</display_name>
+        </choice>
+        <choice>
+          <value>ComStock 90.1-2007</value>
+          <display_name>ComStock 90.1-2007</display_name>
+        </choice>
+        <choice>
+          <value>ComStock 90.1-2010</value>
+          <display_name>ComStock 90.1-2010</display_name>
+        </choice>
+        <choice>
+          <value>ComStock 90.1-2013</value>
+          <display_name>ComStock 90.1-2013</display_name>
+        </choice>
+        <choice>
+          <value>ComStock 90.1-2016</value>
+          <display_name>ComStock 90.1-2016</display_name>
+        </choice>
+        <choice>
+          <value>ComStock 90.1-2019</value>
+          <display_name>ComStock 90.1-2019</display_name>
+        </choice>
+        <choice>
+          <value>ComStock DOE Ref 1980-2004</value>
+          <display_name>ComStock DOE Ref 1980-2004</display_name>
+        </choice>
+        <choice>
+          <value>ComStock DOE Ref Pre-1980</value>
+          <display_name>ComStock DOE Ref Pre-1980</display_name>
+        </choice>
+        <choice>
+          <value>DOE Ref 1980-2004</value>
+          <display_name>DOE Ref 1980-2004</display_name>
+        </choice>
+        <choice>
+          <value>DOE Ref Pre-1980</value>
+          <display_name>DOE Ref Pre-1980</display_name>
+        </choice>
+      </choices>
+    </argument>
+    <argument>
+      <name>run_qa</name>
+      <display_name>Run Model Readiness Checks</display_name>
+      <description>Check model inputs and configuration before simulation.</description>
+      <type>Boolean</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>true</default_value>
+      <choices>
+        <choice>
+          <value>true</value>
+          <display_name>true</display_name>
+        </choice>
+        <choice>
+          <value>false</value>
+          <display_name>false</display_name>
+        </choice>
+      </choices>
+    </argument>
+    <argument>
+      <name>run_qc_basic</name>
+      <display_name>Run Simulation Review Checks</display_name>
+      <description>Check simulation results and model performance. Results requiring SQL are skipped if simulation results are unavailable.</description>
+      <type>Boolean</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>true</default_value>
+      <choices>
+        <choice>
+          <value>true</value>
+          <display_name>true</display_name>
+        </choice>
+        <choice>
+          <value>false</value>
+          <display_name>false</display_name>
+        </choice>
+      </choices>
+    </argument>
+    <argument>
+      <name>run_ashrae_90_1</name>
+      <display_name>Run Reference Alignment Checks</display_name>
+      <description>Compare applicable model features with the selected reference standard. Select a 90.1 vintage as the target standard.</description>
+      <type>Boolean</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>false</default_value>
+      <choices>
+        <choice>
+          <value>true</value>
+          <display_name>true</display_name>
+        </choice>
+        <choice>
+          <value>false</value>
+          <display_name>false</display_name>
+        </choice>
+      </choices>
+    </argument>
+    <argument>
+      <name>run_calibration</name>
+      <display_name>Run Utility-Bill Calibration Checks</display_name>
+      <description>Compare simulation results to utility bills attached to the model.</description>
+      <type>Boolean</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>false</default_value>
+      <choices>
+        <choice>
+          <value>true</value>
+          <display_name>true</display_name>
+        </choice>
+        <choice>
+          <value>false</value>
+          <display_name>false</display_name>
+        </choice>
+      </choices>
+    </argument>
+    <argument>
+      <name>run_benchmark</name>
+      <display_name>Run Benchmark Comparison Checks</display_name>
+      <description>Compare the model with separately simulated benchmark SQL results. This option never runs a benchmark simulation.</description>
+      <type>Boolean</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>false</default_value>
+      <choices>
+        <choice>
+          <value>true</value>
+          <display_name>true</display_name>
+        </choice>
+        <choice>
+          <value>false</value>
+          <display_name>false</display_name>
+        </choice>
+      </choices>
+    </argument>
+    <argument>
+      <name>benchmark_sql_path</name>
+      <display_name>Benchmark SQL File</display_name>
+      <description>Path to the eplusout.sql file from a separately completed and compatible benchmark simulation. Required when benchmark comparison is selected. This measure does not simulate the benchmark.</description>
+      <type>String</type>
+      <required>false</required>
+      <model_dependent>false</model_dependent>
+      <default_value></default_value>
+    </argument>
+    <argument>
+      <name>comparison_mode</name>
+      <display_name>90.1 Comparison Mode</display_name>
+      <description>Relative mode treats deviations as reasonableness findings. Strict mode compares numeric values to reference targets using the QAQC default 0.1% tolerance; neither mode establishes code compliance.</description>
+      <type>Choice</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>relative</default_value>
+      <choices>
+        <choice>
+          <value>relative</value>
+          <display_name>Relative screening</display_name>
+        </choice>
+        <choice>
+          <value>strict</value>
+          <display_name>Strict reference matching</display_name>
+        </choice>
+      </choices>
+    </argument>
+    <argument>
+      <name>report_format</name>
+      <display_name>Report Format</display_name>
+      <description>Write an HTML report, or both HTML and Markdown reports.</description>
+      <type>Choice</type>
+      <required>true</required>
+      <model_dependent>false</model_dependent>
+      <default_value>html</default_value>
+      <choices>
+        <choice>
+          <value>html</value>
+          <display_name>html</display_name>
+        </choice>
+        <choice>
+          <value>both</value>
+          <display_name>both</display_name>
+        </choice>
+      </choices>
+    </argument>
+  </arguments>
+  <outputs />
+  <provenances />
+  <tags>
+    <tag>Reporting.QAQC</tag>
+  </tags>
+  <attributes>
+    <attribute>
+      <name>Measure Type</name>
+      <value>ReportingMeasure</value>
+      <datatype>string</datatype>
+    </attribute>
+    <attribute>
+      <name>Measure Language</name>
+      <value>Ruby</value>
+      <datatype>string</datatype>
+    </attribute>
+  </attributes>
+  <files>
+    <file>
+      <filename>LICENSE.md</filename>
+      <filetype>md</filetype>
+      <usage_type>license</usage_type>
+      <checksum>CBFF29F5</checksum>
+    </file>
+    <file>
+      <filename>README.md</filename>
+      <filetype>md</filetype>
+      <usage_type>readme</usage_type>
+      <checksum>4EBB5992</checksum>
+    </file>
+    <file>
+      <filename>README.md.erb</filename>
+      <filetype>erb</filetype>
+      <usage_type>readmeerb</usage_type>
+      <checksum>4EBB5992</checksum>
+    </file>
+    <file>
+      <version>
+        <software_program>OpenStudio</software_program>
+        <identifier>3.11.0</identifier>
+        <min_compatible>3.11.0</min_compatible>
+      </version>
+      <filename>measure.rb</filename>
+      <filetype>rb</filetype>
+      <usage_type>script</usage_type>
+      <checksum>ADF0661B</checksum>
+    </file>
+    <file>
+      <filename>qaqc_test.rb</filename>
+      <filetype>rb</filetype>
+      <usage_type>test</usage_type>
+      <checksum>AD154A76</checksum>
+    </file>
+  </files>
+</measure>
